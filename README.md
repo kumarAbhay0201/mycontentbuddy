@@ -1,18 +1,44 @@
-# YouTube Toolkit
+# MyContentBuddy
 
-A FastAPI web app for YouTube creator workflows: script generation, YouTube URL parsing, video metadata lookup, and video downloading.
+MyContentBuddy is an AI-powered YouTube creator toolkit built to help creators move faster from idea to publish-ready content.
 
-## Project Structure
+It combines script generation, download tools, and video metadata utilities into one clean workflow for YouTube creators, editors, and social media teams.
 
-```text
-app/
-  main.py
-  routes/
-  services/
-  templates/
-  static/
-  config.py
-```
+## What It Does
+
+- Generates structured YouTube scripts with Gemini
+- Lets logged-in free users generate scripts up to the monthly limit
+- Offers public creator tools without login
+- Downloads YouTube media with yt-dlp
+- Extracts video metadata and summaries
+- Supports PDF export for generated scripts
+
+## Core Features
+
+- AI script generator for YouTube content
+- Login-based script access control
+- Monthly free-plan usage tracking
+- Public MP3, MP4, and thumbnail download tools
+- Fast HTMX-based interactions
+- Supabase-backed auth/session sync
+- SEO-ready pages and structured metadata
+
+## Available Tools
+
+- Script Generator
+- YouTube to MP3 Converter
+- YouTube to MP4 Downloader
+- Thumbnail Downloader
+- Video Summary / Metadata lookup
+
+## Tech Stack
+
+- FastAPI
+- Jinja2 templates
+- HTMX
+- Supabase
+- Gemini API
+- yt-dlp
 
 ## Setup
 
@@ -24,42 +50,61 @@ cp .env.example .env
 uvicorn app.main:app --reload
 ```
 
-This scaffold already includes a `.env` file with empty API key placeholders. For production, set these values in your hosting environment instead of committing secrets.
-
 ## Environment Variables
+
+Set these in `.env` or your deployment platform:
 
 | Name | Purpose |
 | --- | --- |
 | `SECRET_KEY` | Session signing key |
-| `GEMINI_API_KEY` | Optional Gemini API key for script generation |
-| `YOUTUBE_API_KEY` | Optional YouTube Data API key for metadata lookup |
-| `MONTHLY_FREE_SCRIPT_LIMIT` | Free script generations allowed per month for the free plan |
-| `SUBSCRIPTION_TABLE` | Supabase table that stores each user's plan |
-| `SUBSCRIPTION_USER_ID_COLUMN` | User ID column in the subscription table |
-| `SUBSCRIPTION_PLAN_COLUMN` | Plan column in the subscription table |
-| `USAGE_LOGS_TABLE` | Supabase table that stores script generation logs |
-| `USAGE_LOGS_USER_ID_COLUMN` | User ID column in the usage log table |
+| `GEMINI_API_KEY` | Gemini API key for script generation |
+| `YOUTUBE_API_KEY` | Optional YouTube Data API key |
+| `SUPABASE_URL` | Supabase project URL |
+| `SUPABASE_KEY` | Supabase service role key |
+| `MONTHLY_FREE_SCRIPT_LIMIT` | Monthly script limit for free users |
+| `SUBSCRIPTION_TABLE` | Table used to read the user plan |
+| `SUBSCRIPTION_USER_ID_COLUMN` | User ID column in the plan table |
+| `SUBSCRIPTION_PLAN_COLUMN` | Plan column in the plan table |
+| `USAGE_LOGS_TABLE` | Table used to store script usage |
+| `USAGE_LOGS_USER_ID_COLUMN` | User ID column in the usage table |
+
+## Supabase Tables
+
+The app expects two tables:
+
+- `profiles`
+  - `id` uuid primary key
+  - `plan` text, values like `free` or `pro`
+  - `created_at` timestamptz
+  - `updated_at` timestamptz
+
+- `usage_logs`
+  - `id` bigint or uuid primary key
+  - `user_id` uuid
+  - `created_at` timestamptz
 
 ## Routes
 
 | Route | Method | Purpose |
 | --- | --- | --- |
-| `/` | GET | Main toolkit screen |
+| `/` | GET | Main script generator |
 | `/pricing` | GET | Pricing page |
-| `/auth/login` | GET/POST | Demo email login |
-| `/auth/logout` | POST | Clear session |
+| `/tools` | GET | Creator tools hub |
 | `/scripts/generate` | POST | Generate a YouTube script |
-| `/tools/video-summary` | POST | Parse a YouTube URL and return metadata |
-| `/tools/download` | POST | Download a YouTube video file with yt-dlp |
+| `/tools/options` | POST | Show download options |
+| `/tools/download` | POST | Download media |
+| `/tools/video-summary` | POST | Fetch video summary |
 
-## Downloading Videos
+## Download Notes
 
-The download tool uses `yt-dlp[default]`. Use it only for videos you own, videos you have permission to download, or uses allowed by the video's license and applicable law.
+Downloaded files are stored in `app/static/downloads/` and ignored by Git.
 
-Downloaded files are written to `app/static/downloads/` and ignored by Git.
+For best results with format merging, install `ffmpeg` on the host machine.
 
-For best quality downloads and format merging, install the `ffmpeg` binary on the host machine. The current app requests single-file MP4 downloads first so basic downloads can work without post-processing.
+Use the downloader only for content you own or have permission to download.
 
-## Deploying on Railway
+## Deploying
 
-Railway can use `railway.json` directly. Add `SECRET_KEY`, `GEMINI_API_KEY`, and `YOUTUBE_API_KEY` as Railway environment variables.
+You can deploy this project on Railway or any FastAPI-compatible host.
+
+Add your environment variables in the deployment dashboard and ensure the Supabase tables exist before launching.
