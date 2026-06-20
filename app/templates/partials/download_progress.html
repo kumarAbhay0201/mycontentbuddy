@@ -1,0 +1,46 @@
+<div class="result-card" style="margin-top: 20px;" id="progress-container">
+  <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+    <span style="color: var(--text-muted); font-size: 0.9rem;">
+      {% if state.status == 'downloading' %}
+        Downloading ({{ state.progress }}%)
+      {% elif state.status == 'processing' %}
+        Processing / Merging...
+      {% elif state.status == 'starting' %}
+        Initializing...
+      {% endif %}
+    </span>
+    <span style="color: var(--primary); font-weight: 700;">{{ state.progress|int }}%</span>
+  </div>
+  
+  <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; border: 1px solid var(--surface-border);">
+    <div style="width: {{ state.progress }}%; height: 100%; background: var(--gradient); transition: width 0.3s ease;"></div>
+  </div>
+
+  {% if state.status != 'complete' and state.status != 'error' %}
+    <div hx-get="/tools/progress/{{ job_id }}" 
+         hx-trigger="every 500ms" 
+         hx-target="#progress-container" 
+         hx-swap="outerHTML">
+    </div>
+  {% endif %}
+
+  {% if state.status == 'complete' %}
+    <!-- When complete, trigger the final result in the output area and CLEAR this progress area -->
+    <div hx-get="/tools/progress/{{ job_id }}" 
+         hx-trigger="load" 
+         hx-target="#download-output" 
+         hx-swap="innerHTML"></div>
+    <script>
+      // Clear the progress bar when finished
+      setTimeout(() => {
+        const container = document.getElementById('progress-container');
+        if (container) container.style.display = 'none';
+      }, 2000);
+    </script>
+  {% elif state.status == 'error' %}
+     <div class="result error panel" style="margin-top: 20px; border-color: var(--primary);">
+      <h2 style="color: var(--primary);">Download failed</h2>
+      <p>{{ state.error }}</p>
+    </div>
+  {% endif %}
+</div>

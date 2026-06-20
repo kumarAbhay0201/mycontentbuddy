@@ -1,0 +1,41 @@
+{% if error %}
+  <section class="result error panel" style="margin-top: 20px; border-color: var(--primary);">
+    <h2 style="color: var(--primary);">Something went wrong</h2>
+    <p>{{ error }}</p>
+    <div style="margin-top: 20px;">
+        <button class="button secondary" onclick="showScriptForm()">Try Again</button>
+    </div>
+  </section>
+{% elif script %}
+  <div class="result-card" id="script-result-container">
+    <script id="script-sections-data" type="application/json">
+      {{ script | tojson | safe }}
+    </script>
+    
+    <div id="pdf-content">
+      <h2 class="brand" style="margin-bottom: 32px; font-size: 2rem; border-bottom: 1px solid var(--surface-border); padding-bottom: 16px;">
+        Generated Script
+      </h2>
+      
+      <div id="typed-script-content">
+        <!-- Sections will be injected here with typing effect -->
+      </div>
+    </div>
+
+    <div class="action-bar" id="script-action-bar" style="display: none;">
+      <button class="button secondary" onclick="showScriptForm()">
+        Edit
+      </button>
+      <button class="button secondary" hx-post="/scripts/generate" hx-include="#script-form" hx-target="#script-output" hx-indicator="#script-loader" {% if script_generation_state and not script_generation_state.can_generate %}disabled{% endif %}>
+        {% if script_generation_state and not script_generation_state.can_generate %}
+          You hit the monthly limit
+        {% else %}
+          Regenerate
+        {% endif %}
+      </button>
+      <button class="button primary" onclick="downloadPDF()">
+        Download PDF
+      </button>
+    </div>
+  </div>
+{% endif %}

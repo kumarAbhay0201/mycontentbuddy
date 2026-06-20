@@ -1,0 +1,36 @@
+{% if seo %}
+<!-- Standard SEO -->
+<title>{{ seo.title }}</title>
+<meta name="description" content="{{ seo.description }}">
+<link rel="canonical" href="{{ seo.canonical }}">
+{% if seo.noindex %}
+<meta name="robots" content="noindex, follow">
+{% endif %}
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="{{ seo.og_type }}">
+<meta property="og:url" content="{{ seo.og_url }}">
+<meta property="og:title" content="{{ seo.og_title }}">
+<meta property="og:description" content="{{ seo.og_description }}">
+<meta property="og:image" content="{{ seo.og_image }}">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="{{ seo.twitter_card }}">
+<meta name="twitter:url" content="{{ seo.og_url }}">
+<meta name="twitter:title" content="{{ seo.twitter_title }}">
+<meta name="twitter:description" content="{{ seo.twitter_description }}">
+<meta name="twitter:image" content="{{ seo.twitter_image }}">
+
+<!-- Performance: Preconnect -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/png" href="{{ url_for('static', path='/images/MCBlogo.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', path='/images/MCBlogo.png') }}">
+
+<!-- Structured Data -->
+{% if schema %}
+<script type="application/ld+json">
+{{ schema | safe }}
+</script>
+{% endif %}
+{% endif %}

@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="workspace">
+  <div class="floating-form">
+    <div class="panel-heading">
+      <h1 class="brand" style="font-size: 2.5rem; margin-bottom: 8px;">Video Downloader</h1>
+      <p style="color: var(--text-muted);">Paste a link to see high-quality download options.</p>
+    </div>
+
+    <form
+      class="tool-form"
+      hx-post="/tools/options"
+      hx-target="#download-options"
+      hx-indicator="#download-loader"
+    >
+      <div style="display: flex; gap: 12px; align-items: stretch;">
+        <input name="url" type="url" placeholder="Paste YouTube or Instagram link here..." required style="flex: 1;">
+        <button class="button primary" type="submit">Check Link</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="download-loader" class="htmx-indicator" style="text-align: center; margin-top: 20px;">
+    {% include "partials/loader.html" %}
+    <p style="margin-top: 10px; color: var(--text-muted);">Fetching video details...</p>
+  </div>
+
+  <!-- Progress bar will now appear HERE (between form and options) -->
+  <div id="download-progress-area"></div>
+
+  <div id="download-options">
+    <!-- Quality buttons will be injected here after link is checked -->
+  </div>
+
+  <div id="download-output">
+    <!-- Final download result (Success message) will be injected here -->
+  </div>
+
+  <!-- Shared Toolkit Overview (Always Visible for SEO/GEO) -->
+  <article class="panel" style="margin-top: 40px; border-left: 4px solid var(--accent);">
+    <h2 style="font-size: 1.5rem; margin-bottom: 16px;">All-in-One Content Creator Toolkit</h2>
+    <p style="color: var(--text-muted); line-height: 1.6;">
+      MyContentBuddy is your professional suite for media management. We specialize in <strong>4K YouTube Video Downloads</strong>, high-bitrate <strong>Music Extraction (320kbps MP3)</strong>, and fast <strong>Instagram Reels & Video saving</strong>. Our tools are designed to be fast, free, and secure for creators worldwide.
+    </p>
+  </article>
+
+  <!-- Specific Tool Content -->
+  <article class="panel" style="margin-top: 24px;">
+    {% if active_tool == 'mp3' %}
+      <h2 style="font-size: 1.8rem; margin-bottom: 24px;">YouTube to MP3 & Music Downloader</h2>
+      <div style="color: var(--text-muted); line-height: 1.8;">
+        <p style="margin-bottom: 16px;">
+          Our <strong>YouTube to MP3 Converter</strong> is the ultimate solution for creators and music lovers. Extract crystal-clear audio from any video link, including <strong>high-quality music downloads</strong> and podcasts. We support the highest bitrates (up to 320kbps) to ensure your audio sounds professional.
+        </p>
+        <p style="margin-bottom: 16px;">
+          Simply paste your link, and our system will analyze it to provide the best music extraction options. It works perfectly for <strong>Instagram audio</strong> and YouTube music videos alike.
+        </p>
+        <h3 style="color: var(--text); margin: 32px 0 16px;">Why Use our Music Downloader?</h3>
+        <ul style="list-style: disc; margin-left: 20px; margin-bottom: 24px;">
+          <li><strong>Premium Quality:</strong> Get 320kbps MP3 files for the best listening experience.</li>
+          <li><strong>Fast Extraction:</strong> Our servers process audio files in seconds.</li>
+          <li><strong>Universal Support:</strong> Works with YouTube, Instagram, and other major platforms.</li>
+        </ul>
+        <p>
+          Need to plan your next music video script? Use our <a href="/" style="color: var(--accent);">AI Script Generator</a> to stay ahead of the curve.
+        </p>
+      </div>
+    {% elif active_tool == 'mp4' %}
+      <h2 style="font-size: 1.8rem; margin-bottom: 24px;">4K YouTube Downloader & Instagram Reels Saver</h2>
+      <div style="color: var(--text-muted); line-height: 1.8;">
+        <p style="margin-bottom: 16px;">
+          Download videos in the highest possible resolution with our <strong>4K YouTube Video Downloader</strong>. We don't just stop at YouTube; our tool is also a fully functional <strong>Instagram Reels Downloader</strong>, allowing you to save viral content, tutorials, and short-form videos directly to your device in HD quality.
+        </p>
+        <p style="margin-bottom: 16px;">
+          Whether you need a 1080p MP4 or a full 4K ultra-HD file, our downloader handles the heavy lifting. It's built for speed and reliability, making it the perfect companion for creators who need high-res assets for their edits.
+        </p>
+        <h3 style="color: var(--text); margin: 32px 0 16px;">All-in-One Video Downloader Features</h3>
+        <ul style="list-style: disc; margin-left: 20px; margin-bottom: 24px;">
+          <li><strong>4K & 8K Support:</strong> Download videos in their original uploaded quality.</li>
+          <li><strong>Instagram Reels:</strong> Save any public Instagram video or Reel instantly.</li>
+          <li><strong>Mobile Optimized:</strong> Download directly to your iPhone, Android, or Tablet.</li>
+        </ul>
+        <p>
+          Ready to create your own viral content? Start with a winning strategy using our <a href="/" style="color: var(--accent);">AI YouTube Script Generator</a>.
+        </p>
+      </div>
+    {% else %}
+      <h2 style="font-size: 1.8rem; margin-bottom: 24px;">HD YouTube Thumbnail Downloader</h2>
+      <div style="color: var(--text-muted); line-height: 1.8;">
+        <p style="margin-bottom: 16px;">
+          Get the highest resolution thumbnails from any YouTube video with our <strong>Thumbnail Downloader</strong>. This tool is essential for creators who want to analyze successful thumbnails or repurpose their own content for social media.
+        </p>
+        <p style="margin-bottom: 16px;">
+          Just paste the URL and our tool will fetch the MaxRes, HD, and Standard versions of the thumbnail instantly.
+        </p>
+        <h3 style="color: var(--text); margin: 32px 0 16px;">Benefits for Creators</h3>
+        <ul style="list-style: disc; margin-left: 20px; margin-bottom: 24px;">
+          <li><strong>Instant Access:</strong> No need to take screenshots; get the raw image file.</li>
+          <li><strong>All Qualities:</strong> Download HD (1280x720) or smaller sizes for specific needs.</li>
+          <li><strong>Easy Inspiration:</strong> Study the design patterns of top-performing thumbnails.</li>
+        </ul>
+        <p>
+          Boost your CTR today! And remember to use our <a href="/" style="color: var(--accent);">AI Scripting tool</a> to ensure your video content is as good as your thumbnail.
+        </p>
+      </div>
+    {% endif %}
+  </article>
+
+  <!-- AEO Optimization: FAQ Section -->
+  <section class="panel" style="margin-top: 40px;">
+    <h2 style="font-size: 1.5rem; margin-bottom: 24px;">Frequently Asked Questions</h2>
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      {% if active_tool == 'mp3' %}
+        <div>
+          <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">How do I convert YouTube videos to MP3?</h3>
+          <p style="color: var(--text-muted);">Simply paste the YouTube URL in the box above, click "Check Link", and select the MP3 quality you want.</p>
+        </div>
+        <div>
+          <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">Is this YouTube to MP3 tool free?</h3>
+          <p style="color: var(--text-muted);">Yes, our converter is 100% free to use with no hidden charges or subscription requirements.</p>
+        </div>
+        <div>
+          <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">What audio quality is supported?</h3>
+          <p style="color: var(--text-muted);">We support various bitrates including 128kbps, 192kbps, and 320kbps for the best audio experience.</p>
+        </div>
+      {% elif active_tool == 'mp4' %}
+        <div>
+          <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">How do I download YouTube videos or Instagram Reels?</h3>
+          <p style="color: var(--text-muted);">Paste the link from either platform, click "Check Link", and choose your preferred MP4 resolution (720p, 1080p, or 4K).</p>
+        </div>
+        <div>
+          <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">Can I download 4K videos?</h3>
+          <p style="color: var(--text-muted);">Yes, our tool supports high-definition and ultra-HD downloads up to 4K and 8K depending on the source video's availability.</p>
+        </div>
+        <div>
+          <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">Is it legal to download Instagram Reels?</h3>
+          <p style="color: var(--text-muted);">You should only download content for personal use or if you have the creator's permission for repurposing. Always respect copyright laws.</p>
+        </div>
+      {% else %}
+        <div>
+          <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">How do I download YouTube thumbnails?</h3>
+          <p style="color: var(--text-muted);">Enter the video URL and click "Check Link". You will immediately see options to download the thumbnail in multiple sizes.</p>
+        </div>
+        <div>
+          <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">Can I download HD thumbnails?</h3>
+          <p style="color: var(--text-muted);">Yes, if the creator uploaded an HD thumbnail, our tool will provide the MaxRes (1280x720) version for download.</p>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+</section>
+{% endblock %}

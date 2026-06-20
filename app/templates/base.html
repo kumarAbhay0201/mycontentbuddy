@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "partials/seo_head.html" %}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+    <!-- Load jsPDF early -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // Global Supabase Config - Rename to supabaseClient to avoid conflict with global 'supabase' object
+      console.log("DEBUG: Initializing Supabase...");
+      const supabaseClient = supabase.createClient("{{ settings.supabase_url }}", "{{ settings.supabase_key }}");
+
+      async function loginWithGoogle() {
+        console.log("DEBUG: loginWithGoogle() clicked");
+        try {
+          const { data, error } = await supabaseClient.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+              redirectTo: window.location.origin + '/'
+            }
+          });
+          
+          if (error) {
+            console.error("DEBUG: Supabase Auth Error:", error);
+            alert("Login Error: " + error.message);
+          }
+        } catch (err) {
+          console.error("DEBUG: Unexpected error in loginWithGoogle:", err);
+        }
+      }
+
+      async function logoutWithGoogle() {
+        console.log("DEBUG: logoutWithGoogle() clicked");
+        try {
+          // 1. Sign out from Supabase
+          await supabaseClient.auth.signOut();
+          
+          // 2. Clear FastAPI session by calling our logout endpoint
+          const form = document.createElement('form');
+          form.method = 'POST';
+          form.action = '/auth/logout';
+          document.body.appendChild(form);
+          form.submit();
+        } catch (err) {
+          console.error("DEBUG: Logout error:", err);
+          window.location.href = '/';
+        }
+      }
+
+      async function syncSession() {
+        try {
+          const { data: { session } } = await supabaseClient.auth.getSession();
+          const hasFastApiSession = {{ 'true' if request.session.get('user') else 'false' }};
+          
+          if (session && session.user && !hasFastApiSession) {
+            console.log("DEBUG: Syncing session...");
+            const response = await fetch('/auth/session', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ user: session.user })
+            });
+            if (response.ok) window.location.reload();
+          }
+        } catch (err) {
+          console.error("DEBUG: Error in syncSession:", err);
+        }
+      }
+      
+      syncSession();
+    </script>
+  </head>
+    {% include "partials/navbar.html" %}
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Scripts at the bottom for reliability -->
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="{{ url_for('static', path='/js/app.js') }}?v={{ range(1, 100000) | random }}"></script>
+  </body>
+</html>

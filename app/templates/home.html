@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="workspace">
+  <div class="floating-form">
+    <div class="panel-heading">
+      <h1 class="brand" style="font-size: 2.5rem; margin-bottom: 8px;">Create Your Script</h1>
+      <p style="color: var(--text-muted);">Transform your ideas into engaging video scripts in seconds.</p>
+    </div>
+
+    <form
+      id="script-form"
+      class="tool-form"
+      hx-post="/scripts/generate"
+      hx-target="#script-output"
+      hx-indicator="#script-loader"
+    >
+      <label>
+        Video Description
+        <textarea name="description" rows="4" placeholder="Describe your video idea, research, or any specific context..." required></textarea>
+      </label>
+
+      <div class="form-grid">
+        <label>
+          Video Duration
+          <select name="duration">
+            <option value="15sec">15 Seconds</option>
+            <option value="30sec">30 Seconds</option>
+            <option value="1min">1 Minute</option>
+            <option value="2min">2 Minutes</option>
+            <option value="3min" selected>3 Minutes</option>
+            <option value="5min">5 Minutes</option>
+            <option value="10min">10 Minutes</option>
+            <option value="15min">15 Minutes</option>
+          </select>
+        </label>
+        <label>
+          Targeted Audience
+          <input name="audience" type="text" placeholder="e.g. Tech enthusiasts, Young parents" required>
+        </label>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          Tone of the Video
+          <select name="tone">
+            <option value="happy">Happy</option>
+            <option value="serious">Serious</option>
+            <option value="sad">Sad</option>
+            <option value="comedy">Comedy</option>
+            <option value="informative" selected>Informative</option>
+            <option value="sympathy">Sympathy</option>
+            <option value="jolly">Jolly</option>
+          </select>
+        </label>
+        <label>
+          Language
+          <select name="language">
+            <option value="US english" selected>US English</option>
+            <option value="UK english">UK English</option>
+            <option value="German">German</option>
+            <option value="French">French</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Hingalish">Hingalish</option>
+            <option value="AusA english">AusA English</option>
+          </select>
+        </label>
+      </div>
+
+      <button class="button primary" type="submit" {% if script_generation_state and not script_generation_state.can_generate %}disabled{% endif %}>
+        {% if script_generation_state and not script_generation_state.can_generate %}
+          You hit the monthly limit
+        {% else %}
+          Generate Script
+        {% endif %}
+      </button>
+    </form>
+  </div>
+
+  <div id="script-loader" class="htmx-indicator" style="text-align: center; margin-top: 20px;">
+    {% include "partials/loader.html" %}
+    <div class="loader-status pulse" id="loader-status">Crafting your masterpiece...</div>
+    <p class="loader-subtext" id="loader-subtext">Gemini is analyzing your request...</p>
+  </div>
+
+  <div id="script-output">
+    <!-- Results will be injected here -->
+  </div>
+
+  <!-- SEO Content & GEO Optimization -->
+  <article class="panel" style="margin-top: 60px;">
+    <h2 style="font-size: 1.8rem; margin-bottom: 24px;">How to Use the AI YouTube Script Generator</h2>
+    <div style="color: var(--text-muted); line-height: 1.8;">
+      <p style="margin-bottom: 16px;">
+        Our <strong>AI YouTube Script Generator</strong> is designed to help content creators overcome writer's block and produce high-quality scripts in seconds. Whether you're making educational tutorials, comedy skits, or technical reviews, our tool adapts to your specific needs.
+      </p>
+      <p style="margin-bottom: 16px;">
+        To get started, simply describe your video idea, select the desired duration, target audience, and tone. Our advanced AI (powered by Gemini) will craft a structured script including intros, key points, and calls-to-action (CTAs) that keep your viewers engaged.
+      </p>
+      <h3 style="color: var(--text); margin: 32px 0 16px;">Why Use an AI Script Creator?</h3>
+      <ul style="list-style: disc; margin-left: 20px; margin-bottom: 24px;">
+        <li><strong>Save Time:</strong> Go from idea to script in under 60 seconds.</li>
+        <li><strong>Boost Engagement:</strong> Structured scripts help maintain audience retention.</li>
+        <li><strong>Multi-Language Support:</strong> Reach a global audience by generating scripts in English, Hindi, German, and more.</li>
+      </ul>
+      <p>
+        After generating your script, you can also use our other tools like the <a href="/tools?tool=mp3" style="color: var(--accent);">YouTube to MP3 Converter</a> or download custom thumbnails using our <a href="/tools?tool=thumbnail" style="color: var(--accent);">Thumbnail Downloader</a> to complete your production workflow.
+      </p>
+    </div>
+  </article>
+
+  <!-- AEO Optimization: FAQ Section -->
+  <section class="panel" style="margin-top: 40px;">
+    <h2 style="font-size: 1.5rem; margin-bottom: 24px;">Frequently Asked Questions</h2>
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <div>
+        <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">What is an AI YouTube Script Generator?</h3>
+        <p style="color: var(--text-muted);">It is a tool that uses artificial intelligence to automatically create structured video scripts based on your topic, audience, and desired tone.</p>
+      </div>
+      <div>
+        <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">How does the script generator work?</h3>
+        <p style="color: var(--text-muted);">By analyzing your input description and settings, our AI generates a logical flow for your video, including a hook, main content body, and a strong conclusion.</p>
+      </div>
+      <div>
+        <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">Can AI generate viral YouTube scripts?</h3>
+        <p style="color: var(--text-muted);">Yes! While "virality" depends on many factors, our AI uses proven storytelling structures that are known to increase watch time and engagement.</p>
+      </div>
+      <div>
+        <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">Can I generate scripts in multiple languages?</h3>
+        <p style="color: var(--text-muted);">Absolutely. We support English, Hindi, German, French, and more to help you reach viewers worldwide.</p>
+      </div>
+    </div>
+  </section>
+</section>
+{% endblock %}

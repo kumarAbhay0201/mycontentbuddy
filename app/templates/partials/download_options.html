@@ -1,0 +1,46 @@
+<div class="result-card" style="margin-top: 20px;">
+  <h3 style="margin-bottom: 20px; color: var(--text-muted);">Choose Download Quality</h3>
+  
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
+    <button class="button secondary" 
+            hx-post="/tools/download" 
+            hx-vals='{"url": "{{ url }}", "quality": "4k"}'
+            hx-target="#download-progress-area"
+            hx-indicator="#checking-loader">
+      Download 4K
+    </button>
+    <button class="button secondary" 
+            hx-post="/tools/download" 
+            hx-vals='{"url": "{{ url }}", "quality": "1440p"}'
+            hx-target="#download-progress-area"
+            hx-indicator="#checking-loader">
+      Download 2K
+    </button>
+    <button class="button secondary" 
+            hx-post="/tools/download" 
+            hx-vals='{"url": "{{ url }}", "quality": "1080p"}'
+            hx-target="#download-progress-area"
+            hx-indicator="#checking-loader">
+      Download 1080p
+    </button>
+    <button class="button secondary" 
+            hx-post="/tools/download" 
+            hx-vals='{"url": "{{ url }}", "quality": "720p"}'
+            hx-target="#download-progress-area"
+            hx-indicator="#checking-loader">
+      Download 720p
+    </button>
+    <button class="button primary" 
+            hx-post="/tools/download" 
+            hx-vals='{"url": "{{ url }}", "quality": "mp3"}'
+            hx-target="#download-progress-area"
+            hx-indicator="#checking-loader">
+      Download MP3
+    </button>
+  </div>
+
+  <div id="checking-loader" class="htmx-indicator" style="text-align: center; margin-top: 24px;">
+    {% include "partials/loader.html" %}
+    <p style="margin-top: 10px; color: var(--text-muted);">Starting your download...</p>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="workspace">
+  <div class="panel-heading" style="text-align: center; margin-bottom: 60px;">
+    <h1 class="brand" style="font-size: 3.5rem; margin-bottom: 16px;">Premium Experience</h1>
+    <p style="color: var(--text-muted); font-size: 1.2rem;">Choose the perfect plan for your content creation journey.</p>
+  </div>
+
+  <div class="pricing-grid">
+    <article class="price-card">
+      <div>
+        <h2 style="font-size: 1.5rem; margin-bottom: 8px;">Free</h2>
+        <p style="color: var(--text-muted);">For casual creators starting out.</p>
+      </div>
+      <p class="price">$0<span style="font-size: 1rem; color: var(--text-muted);">/month</span></p>
+      <ul style="list-style: none; color: var(--text-muted); display: grid; gap: 12px;">
+        <li>✓ 5 Scripts per day</li>
+        <li>✓ SD Video Downloads</li>
+        <li>✓ Standard Support</li>
+      </ul>
+      <a class="button secondary" href="/">Start for Free</a>
+    </article>
+
+    <article class="price-card featured">
+      <div>
+        <h2 style="font-size: 1.5rem; margin-bottom: 8px; color: var(--accent);">Creator</h2>
+        <p style="color: var(--text-muted);">For serious content creators.</p>
+      </div>
+      <p class="price">$12<span style="font-size: 1rem; color: var(--text-muted);">/month</span></p>
+      <ul style="list-style: none; color: var(--text-muted); display: grid; gap: 12px;">
+        <li>✓ Unlimited Scripts</li>
+        <li>✓ 4K Video Downloads</li>
+        <li>✓ Priority AI Generation</li>
+        <li>✓ Ad-free Experience</li>
+      </ul>
+      <a class="button primary" href="#">Get Started</a>
+    </article>
+  </div>
+
+  <!-- AEO Optimization: FAQ Section -->
+  <section class="panel" style="margin-top: 80px;">
+    <h2 style="font-size: 1.5rem; margin-bottom: 24px;">Frequently Asked Questions</h2>
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <div>
+        <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">What is included in the Free plan?</h3>
+        <p style="color: var(--text-muted);">The Free plan includes 5 AI-generated scripts per day, standard quality video downloads, and access to all our essential YouTube tools.</p>
+      </div>
+      <div>
+        <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">Can I cancel my subscription anytime?</h3>
+        <p style="color: var(--text-muted);">Yes, you can cancel your Creator subscription at any time from your account settings. You will retain access until the end of your billing cycle.</p>
+      </div>
+      <div>
+        <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">Are there any hidden fees?</h3>
+        <p style="color: var(--text-muted);">No. The price you see is the price you pay. There are no setup fees or hidden charges.</p>
+      </div>
+    </div>
+  </section>
+</section>
+{% endblock %}
